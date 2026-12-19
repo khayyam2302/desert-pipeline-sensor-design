@@ -721,14 +721,13 @@ print("ratio range %.2f to %.2f"%(sens.ratio.min(),sens.ratio.max()))
 # 1. Each assumed model parameter is changed one at a time (nuisance scale, common-cause fractions, cross-node correlation, animal rate, neighbour reach, PIR detection when hot).
 # 2. All 2,656 fusion policies are re-scored over the same measured weather for each case.
 # 3. The gain is the lowest false-alarm rate among static policies with detection of at least 0.90, divided by the same among all policies including gated ones.
-fig,ax=plt.subplots(figsize=(3.5,3.6))
+fig,ax=plt.subplots(figsize=(3.5,3.7))
 y=np.arange(len(order))[::-1]
 for n,mk in (("Sharurah","o"),("Al Ahsa","s")):
     v=sens[sens.station==n].set_index("case").loc[order,"ratio"].values
     ax.scatter(v,y,marker=mk,s=18,color=COL[n],label=n,zorder=3,facecolor=COL[n] if mk=="o" else "white",edgecolor=COL[n])
-ax.set_yticks(y); ax.set_yticklabels(order); ax.axvline(1,color="#6B6B6B",lw=0.8,ls=":")
-ax.set_xlim(0,7); ax.set_xlabel("False-alarm reduction from gating (x)")
-ax.set_title("Gain holds across assumptions")
-ax.legend(frameon=False,loc="lower right",fontsize=7); ax.margins(y=0.04)
+ax.set_yticks(y); ax.set_yticklabels([c.replace(" x"," \u00d7") for c in order]); ax.axvline(1,color="#6B6B6B",lw=0.8,ls=":")
+ax.set_xlim(0,7); ax.set_xlabel("False-alarm reduction from gating (\u00d7)")
+ax.legend(frameon=False,loc="lower center",bbox_to_anchor=(0.5,1.0),ncol=2,fontsize=7,handletextpad=0.3,columnspacing=1.5); ax.margins(y=0.04)
 fig.tight_layout(); fig.savefig("fig_sensitivity.pdf"); check_figure(fig,"fig_sensitivity.pdf",final_width_in=3.5,min_pt=7); plt.close(fig)
 
